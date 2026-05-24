@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports sent — Consilium</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <script defer data-domain="consilium.ai" src="https://plausible.io/js/script.js"></script>
+  <style>
+    .ty-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: var(--canvas);
+      padding: var(--space-section) 0;
+    }
+    .ty-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--rounded-full);
+      background: rgba(5, 177, 105, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-lg);
+    }
+    .ty-icon svg {
+      width: 28px;
+      height: 28px;
+      color: var(--semantic-up);
+    }
+    .ty-body {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .ty-steps {
+      margin: var(--space-xxl) auto 0;
+      max-width: 480px;
+      text-align: left;
+    }
+    .ty-step {
+      display: flex;
+      gap: var(--space-base);
+      padding: var(--space-base) 0;
+      border-bottom: 1px solid var(--hairline-soft);
+    }
+    .ty-step:last-child { border-bottom: none; }
+    .ty-step__num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: rgba(180,83,9,0.1);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .ty-step__text {
+      font-size: var(--text-body-sm);
+      color: var(--body);
+      line-height: 1.6;
+    }
+    .ty-step__text strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+
+<nav class="top-nav" style="background: var(--canvas); border-bottom: 1px solid var(--hairline-soft);">
+  <div class="container">
+    <div class="top-nav__inner">
+      <a href="/" class="top-nav__logo" style="color: var(--primary);">
+        Consilium<span style="color: var(--ink); font-weight:400;">AI</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main class="ty-hero">
+  <div class="container">
+    <div class="ty-body">
+      <div class="ty-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+
+      <span class="badge" style="margin-bottom: var(--space-base); display:inline-flex;">Reports sent</span>
+      <h1 class="display-md" style="margin-bottom: var(--space-base);" id="ty-headline">
+        Check your inbox.
+      </h1>
+      <p class="body-md text-body" style="margin-bottom: var(--space-xxl);">
+        The NVDA, BTC, and ETH sample reports are on their way. They should arrive in under 60 seconds. If you don't see them, check your spam folder.
+      </p>
+
+      <a href="#" id="demo-cta" class="btn btn--primary btn--pill-cta" data-track="ty_book_demo" style="margin-bottom: var(--space-base);">
+        Book a 20-min demo now →
+      </a>
+      <p style="font-size: var(--text-caption); color: var(--muted);">
+        No pitch — we'll walk through one ticker live using the full pipeline.
+      </p>
+
+      <div class="ty-steps">
+        <div class="ty-step">
+          <div class="ty-step__num">1</div>
+          <div class="ty-step__text"><strong>Right now:</strong> 3 PDFs arriving in your inbox — NVDA (12 pages), BTC (9 pages), ETH (9 pages). Start with NVDA — the Investment Debate is the densest section.</div>
+        </div>
+        <div class="ty-step">
+          <div class="ty-step__num">2</div>
+          <div class="ty-step__text"><strong>In 24 hours:</strong> We'll send a follow-up asking which section caught your attention. No obligation — just context before the demo.</div>
+        </div>
+        <div class="ty-step">
+          <div class="ty-step__num">3</div>
+          <div class="ty-step__text"><strong>At the demo:</strong> We'll run the pipeline live on a ticker you choose, so you see the full 11-layer process in real time.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<div class="legal-band">
+  <div class="container">
+    <div class="legal-band__inner">
+      <p class="legal-band__text">
+        Consilium is a research tool. It does not provide personalized investment advice. Reports are not solicitations to buy or sell securities. Users are responsible for their own investment decisions.
+      </p>
+      <span class="legal-band__copy">© 2026 Consilium</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Personalize headline from URL params
+  (function() {
+    var params = new URLSearchParams(window.location.search);
+    var name = params.get('name');
+    var email = params.get('email');
+    if (name) {
+      var h = document.getElementById('ty-headline');
+      if (h) h.textContent = 'Check your inbox, ' + name + '.';
+    }
+  })();
+</script>
+
+</body>
+</html>

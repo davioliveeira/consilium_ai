@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consilium AI — The Systematic Investment Committee for RIAs</title>
+  <meta name="description" content="Eleven analytical layers. Two adversarial debates. One auditable decision. Institutional-grade investment research for solo RIAs and boutique advisors.">
+  <meta property="og:title" content="Consilium AI — The Systematic Investment Committee">
+  <meta property="og:description" content="The same eleven-layer research process institutional desks run — in 60 seconds, on any ticker.">
+  <meta property="og:image" content="/assets/images/og-image.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+
+  <!-- Fonts: Playfair Display + DM Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/animations.css">
+  <script defer data-domain="consilium.ai" src="https://plausible.io/js/script.js"></script>
+  <!-- js-ready is added by animations.js after IntersectionObserver is set up -->
+
+  <style>
+    /* ── V2 Hero overrides ── */
+    .hero {
+      min-height: 800px;
+      padding-top: calc(var(--nav-height) + 72px);
+      padding-bottom: 80px;
+      background: var(--surface-dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle grid texture */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(180,83,9,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180,83,9,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+    }
+
+    /* Amber glow blob top-right */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(180,83,9,0.12) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero .container { position: relative; z-index: 1; }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .hero__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero__eyebrow-line {
+      width: 32px;
+      height: 1px;
+      background: var(--primary);
+    }
+
+    .hero__eyebrow-text {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .hero__not-advice-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-dark-soft);
+      border: 1px solid rgba(168, 172, 179, 0.3);
+      border-radius: var(--rounded-pill);
+      padding: 3px 10px;
+    }
+
+    .hero__headline {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.5vw, 58px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+      color: var(--on-dark);
+      margin-bottom: 28px;
+    }
+
+    .hero__headline em {
+      font-style: italic;
+      color: #f0c078;
+    }
+
+    .hero__subhead {
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--on-dark-soft);
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+
+    .hero__ctas {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero__cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 20px;
+    }
+
+    .hero__card-float {
+      will-change: transform;
+    }
+
+    /* ── Nav V2 ── */
+    .top-nav {
+      background: transparent;
+      border-bottom: 1px solid transparent;
+    }
+
+    .top-nav--scrolled {
+      background: rgba(10, 11, 13, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: rgba(255,255,255,0.06);
+    }
+
+    .top-nav__logo-img {
+      height: 250px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1);
+    }
+
+    /* ── Trust strip V2 ── */
+    .trust-strip {
+      background: rgba(255,255,255,0.03);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 20px 0;
+    }
+
+    .trust-strip--dark {
+      background: var(--surface-dark);
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: var(--rounded-pill);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .trust-badge:hover {
+      background: rgba(180,83,9,0.08);
+      border-color: rgba(180,83,9,0.2);
+    }
+
+    .trust-badge__num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .trust-badge__label {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-dark-soft);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Section headers V2 ── */
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-eyebrow__line {
+      width: 24px;
+      height: 1px;
+      background: var(--primary);
+    }
+
+    .section-eyebrow__text {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    /* ── Feature card V2 ── */
+    .feature-card {
+      background: var(--canvas);
+      border: 1px solid var(--hairline-soft);
+      border-radius: var(--rounded-xl);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    /* ── Pipeline layer V2 ── */
+    .pipeline-layer {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 24px;
+      align-items: start;
+      padding: 20px 16px;
+      border-radius: 12px;
+      cursor: default;
+    }
+
+    /* ── Stats counter ── */
+    .stat-number {
+      font-family: var(--font-mono);
+      font-size: 42px;
+      font-weight: 500;
+      color: var(--on-dark);
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .stat-number span {
+      color: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+      .hero__grid { grid-template-columns: 1fr; }
+      .hero__cards { display: none; }
+      .hero__headline { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     TOP NAVIGATION V2
+════════════════════════════════════════════════ -->
+<nav class="top-nav top-nav--dark" id="top-nav" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <div class="top-nav__inner">
+      <a href="/" aria-label="Consilium AI home">
+        <img src="/assets/images/logo_no_bg_text_black.png" alt="Consilium AI" class="top-nav__logo-img">
+      </a>
+      <div class="top-nav__cta">
+        <a href="#lead-form" class="btn btn--outline-dark" style="height:38px; padding: 8px 20px; font-size:14px;" data-track="nav_secondary">
+          See how it works
+        </a>
+        <a href="#lead-form" class="btn btn--primary" style="height:38px; padding: 8px 20px; font-size:14px;" data-track="nav_cta">
+          Get free reports
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     BLOCO 01 — HERO V2
+════════════════════════════════════════════════ -->
+<section class="hero" id="hero" aria-labelledby="hero-headline">
+  <div class="container">
+    <div class="hero__grid">
+
+      <!-- Left: copy -->
+      <div class="hero__copy">
+        <div class="hero__eyebrow">
+          <div class="hero__eyebrow-line"></div>
+          <span class="hero__eyebrow-text">For solo RIAs &amp; boutique advisors</span>
+          <span class="hero__not-advice-badge">NOT INVESTMENT ADVICE</span>
+        </div>
+
+        <h1 class="hero__headline" id="hero-headline">
+          Your clients deserve<br>
+          a complete investment<br>
+          <em>committee.</em><br>
+          Not just your gut.
+        </h1>
+
+        <p class="hero__subhead">
+          Consilium runs eleven analytical layers on any US stock or crypto — technical indicators, sentiment, news, fundamentals, two adversarial debates — and delivers a documented, fiduciary-grade decision in under 60 seconds.
+        </p>
+
+        <div class="hero__ctas">
+          <a href="#lead-form" class="btn btn--pill-cta" data-track="hero_primary_cta">
+            Get the 3 sample reports →
+          </a>
+          <a href="#how-it-works" class="btn btn--secondary-dark" data-track="hero_secondary_cta">
+            See how it works ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: floating product cards -->
+      <div class="hero__cards" aria-hidden="true">
+
+        <div class="product-card hero__card-float" style="margin-left: 24px;">
+          <div class="product-card__label product-card__label--amber">Final Decision · NVDA · May 22, 2026</div>
+          <div class="product-card__meta">
+            <div class="product-card__kv">
+              <span class="product-card__kv-label">Rating</span>
+              <span class="product-card__kv-value product-card__kv-value--up">Buy</span>
+            </div>
+            <div class="product-card__kv">
+              <span class="product-card__kv-label">Price Target</span>
+              <span class="product-card__kv-value">$265.00</span>
+            </div>
+            <div class="product-card__kv">
+              <span class="product-card__kv-label">Horizon</span>
+              <span class="product-card__kv-value">2–3 quarters</span>
+            </div>
+            <div class="product-card__kv">
+              <span class="product-card__kv-label">Consensus</span>
+              <span class="product-card__kv-value">Bull prevails</span>
+            </div>
+          </div>
+          <p class="product-card__body" style="margin-top:12px; font-size:13px;">
+            PEG 0.71 · Forward PE 17.03x · ROE 114.29% · FCF $48.59B · Revenue +43% YoY
+          </p>
+        </div>
+
+        <div class="product-card hero__card-float" style="margin-right: 16px;">
+          <div class="product-card__label">Investment Debate · Bull vs Bear</div>
+          <div class="product-card__title" style="font-size:14px; font-weight:600; color:var(--on-dark); margin-bottom:10px;">Forward PE 17.03x — discount or trap?</div>
+          <div class="product-card__quote">
+            <strong style="color:var(--semantic-up);">Bull:</strong> "PEG of 0.71 means you're paying 71 cents for every dollar of growth. That's a discount, not a premium."
+          </div>
+          <div class="product-card__quote" style="margin-top:8px;">
+            <strong style="color:var(--semantic-down);">Bear:</strong> "It assumes 95% EPS growth. If revenue decelerates to 20%, that multiple balloons to ~30x — instantly."
+          </div>
+        </div>
+
+        <div class="product-card hero__card-float" style="margin-left: 12px;">
+          <div class="product-card__label">Fundamentals · NVDA Q2 2026</div>
+          <div class="product-card__meta" style="margin-top:10px;">
+            <div class="product-card__kv">
+              <span class="product-card__kv-label">Profit Margin</span>
+              <span class="product-card__kv-value product-card__kv-value--up">62.97%</span>
+            </div>
+            <div class="product-card__kv">
+              <span class="product-card__kv-label">ROE</span>
+              <span class="product-card__kv-value product-card__kv-value--up">114.29%</span>
+            </div>
+            <div class="product-card__kv">
+              <span class="product-card__kv-label">FCF</span>
+              <span class="product-card__kv-value">$48.59B</span>
+            </div>
+            <div class="product-card__kv">
+              <span class="product-card__kv-label">Beta</span>
+              <span class="product-card__kv-value product-card__kv-value--amber">2.24</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BLOCO 02 — TRUST STRIP V2
+════════════════════════════════════════════════ -->
+<div class="trust-strip trust-strip--dark" aria-label="Key product metrics">
+  <div class="container">
+    <div class="trust-strip__inner" data-stagger>
+      <div class="trust-badge">
+        <span class="trust-badge__num">11</span>
+        <span class="trust-badge__label">Analytical layers</span>
+      </div>
+      <div class="trust-badge">
+        <span class="trust-badge__num">2</span>
+        <span class="trust-badge__label">Adversarial debates</span>
+      </div>
+      <div class="trust-badge">
+        <span class="trust-badge__num">~6k</span>
+        <span class="trust-badge__label">Words per report</span>
+      </div>
+      <div class="trust-badge">
+        <span class="trust-badge__num">60s</span>
+        <span class="trust-badge__label">Generation time</span>
+      </div>
+      <div class="trust-badge">
+        <span class="trust-badge__num">∞</span>
+        <span class="trust-badge__label">US stocks &amp; crypto</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     BLOCO 03 — THE PROBLEM
+════════════════════════════════════════════════ -->
+<section class="band band--canvas" id="the-problem" aria-labelledby="problem-title">
+  <div class="container">
+    <div class="section-header" style="max-width:640px;" data-reveal>
+      <div class="section-eyebrow">
+        <div class="section-eyebrow__line"></div>
+        <span class="section-eyebrow__text">The Problem</span>
+      </div>
+      <h2 class="display-md section-header__title" id="problem-title" style="font-family: var(--font-display); font-weight:400;">
+        Goldman has 150 analysts behind every call. You have a terminal and a deadline.
+      </h2>
+      <p class="section-header__sub">
+        That's not a knock — it's just math. The wirehouses win on research depth, not because their advisors are smarter. Consilium closes that gap without hiring a team.
+      </p>
+    </div>
+
+    <div class="feature-grid feature-grid--3" data-stagger>
+      <div class="feature-card" data-reveal>
+        <div class="feature-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM9 9h6M9 12h6M9 15h4"/></svg>
+        </div>
+        <h3 class="feature-card__title">You can't match their depth solo</h3>
+        <p class="feature-card__body">
+          Morgan Stanley publishes 12-section due diligence on every major holding. You've been doing it with one data terminal, a spreadsheet, and whatever time is left after client calls.
+        </p>
+      </div>
+
+      <div class="feature-card" data-reveal>
+        <div class="feature-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="feature-card__title">"Why this?" is a compliance question now</h3>
+        <p class="feature-card__body">
+          Your clients don't just want a recommendation — they want to understand why you made it. And if it goes wrong, so does your regulator. Verbal reasoning doesn't hold up in a review.
+        </p>
+      </div>
+
+      <div class="feature-card" data-reveal>
+        <div class="feature-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <h3 class="feature-card__title">11 minutes. That's what you have.</h3>
+        <p class="feature-card__body">
+          The average solo RIA spends about 11 minutes per holding per quarter on research. That's not enough to do the job you're being held to legally. Consilium runs the full process in under 60 seconds.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BLOCO 04 — THE METHOD
+════════════════════════════════════════════════ -->
+<section class="band band--soft" id="how-it-works" aria-labelledby="method-title">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start;">
+      <div data-reveal>
+        <div class="section-eyebrow">
+          <div class="section-eyebrow__line"></div>
+          <span class="section-eyebrow__text">The Method</span>
+        </div>
+        <h2 class="display-md" id="method-title" style="font-family:var(--font-display); font-weight:400; margin-bottom:20px;">
+          Two debates.<br>One verdict.<br>Full paper trail.
+        </h2>
+        <p style="color:var(--body); font-size:17px; line-height:1.7; margin-bottom:32px;">
+          Every report runs the same two adversarial debates — an Investment Debate (Bull vs Bear) and a Risk Debate (Aggressive vs Conservative vs Neutral). A judge weighs both sides and writes a documented decision with price target, time horizon, and position sizing rationale.
+        </p>
+        <a href="#lead-form" class="btn btn--primary" data-track="method_cta">See a real example →</a>
+      </div>
+
+      <div class="feature-grid" style="grid-template-columns:1fr; gap:16px;" data-stagger>
+        <div class="feature-card" data-reveal>
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <div style="width:8px; height:8px; border-radius:50%; background:var(--semantic-down);"></div>
+            <span class="feature-card__title" style="margin-bottom:0;">Aggressive Analyst</span>
+          </div>
+          <p class="feature-card__body">Maximum upside case. Finds the asymmetric opportunities, quantifies growth catalysts, argues for concentrated positioning when the numbers back it up.</p>
+          <p class="feature-card__metric">"40% of target allocation now. Add 25% on pullback to the 200-day."</p>
+        </div>
+
+        <div class="feature-card" data-reveal>
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <div style="width:8px; height:8px; border-radius:50%; background:var(--primary);"></div>
+            <span class="feature-card__title" style="margin-bottom:0;">Conservative Analyst</span>
+          </div>
+          <p class="feature-card__body">Maximum downside case. Stress-tests every assumption, flags tail risks, argues for capital preservation when macro headwinds outweigh the bullish story.</p>
+          <p class="feature-card__metric">"The fundamentals report says 2–3% max for high-beta. Not 40%."</p>
+        </div>
+
+        <div class="feature-card" data-reveal>
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <div style="width:8px; height:8px; border-radius:50%; background:var(--semantic-up);"></div>
+            <span class="feature-card__title" style="margin-bottom:0;">Neutral Analyst</span>
+          </div>
+          <p class="feature-card__body">Synthesizes both sides. Proposes calibrated sizing, staged entries, and stop-loss levels that hold up under both scenarios.</p>
+          <p class="feature-card__metric">"20% initial at $202.50. Add 5% on a pullback to $195."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BLOCO 05 — THE ELEVEN LAYERS
+════════════════════════════════════════════════ -->
+<section class="band band--dark" id="eleven-layers" aria-labelledby="layers-title">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1fr 2fr; gap:80px; align-items:start;">
+
+      <div style="position:sticky; top:100px;" data-reveal>
+        <div class="section-eyebrow">
+          <div class="section-eyebrow__line"></div>
+          <span class="section-eyebrow__text">The Pipeline</span>
+        </div>
+        <h2 class="display-md text-on-dark" id="layers-title" style="font-family:var(--font-display); font-weight:400; margin-bottom:20px;">
+          Eleven layers.<br>No shortcuts.
+        </h2>
+        <p style="color:var(--on-dark-soft); font-size:16px; line-height:1.7; margin-bottom:32px;">
+          Every report runs the same deterministic pipeline — from raw price data to a final fiduciary decision. No layer is skipped. Real NVDA output shown.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div style="display:flex; align-items:baseline; gap:12px;">
+            <span class="stat-number" data-count="11" data-count-suffix="">0</span>
+            <span style="color:var(--on-dark-soft); font-size:14px;">analytical layers</span>
+          </div>
+          <div style="display:flex; align-items:baseline; gap:12px;">
+            <span class="stat-number" data-count="2" data-count-suffix="">0</span>
+            <span style="color:var(--on-dark-soft); font-size:14px;">adversarial debates</span>
+          </div>
+          <div style="display:flex; align-items:baseline; gap:12px;">
+            <span class="stat-number" style="font-size:36px;">~6k</span>
+            <span style="color:var(--on-dark-soft); font-size:14px;">words per report</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline" role="list">
+        <div class="pipeline-layer" role="listitem" data-reveal>
+          <div><div class="pipeline-layer__number">01</div></div>
+          <div>
+            <div class="pipeline-layer__name">Market Report</div>
+            <div class="pipeline-layer__desc">Technical sweep — 200-day SMA, 50-day SMA, 10-day EMA, MACD, RSI, Bollinger. Establishes trend regime and momentum context before any fundamental analysis begins.</div>
+            <div class="pipeline-layer__snippet">NVDA: 200-day SMA $187.03 · 50-day SMA $196.81 · Price above both — trend intact</div>
+          </div>
+        </div>
+
+        <div class="pipeline-layer" role="listitem" data-reveal>
+          <div><div class="pipeline-layer__number">02</div></div>
+          <div>
+            <div class="pipeline-layer__name">Sentiment Report</div>
+            <div class="pipeline-layer__desc">News headlines (Yahoo Finance, Barron's, Motley Fool), StockTwits bull/bear ratios, Reddit across three subreddits with engagement weighting. Flags institutional vs retail divergence explicitly.</div>
+            <div class="pipeline-layer__snippet">NVDA: News neutral-to-mixed · StockTwits 47% bullish / 3% bearish · Key flag: retail bullish, institutions cautious</div>
+          </div>
+        </div>
+
+        <div class="pipeline-layer" role="listitem" data-reveal>
+          <div><div class="pipeline-layer__number">03</div></div>
+          <div>
+            <div class="pipeline-layer__name">News &amp; Macro</div>
+            <div class="pipeline-layer__desc">Seven-day news cycle distilled into geopolitical risk flags, commodity price signals, sector rotation indicators, and company-specific catalysts.</div>
+            <div class="pipeline-layer__snippet">NVDA: Iran escalation · Rising oil · Jensen Huang Q3 "game-changing moment" · Google Gemini price war –20%</div>
+          </div>
+        </div>
+
+        <div class="pipeline-layer" role="listitem" data-reveal>
+          <div><div class="pipeline-layer__number">04</div></div>
+          <div>
+            <div class="pipeline-layer__name">Fundamentals</div>
+            <div class="pipeline-layer__desc">Eleven-section financial deep-dive: valuation multiples, profitability, growth trajectory, balance sheet health, cash flow quality, and a KPI summary with industry benchmarking.</div>
+            <div class="pipeline-layer__snippet">NVDA: Profit margin 62.97% · ROE 114.29% · FCF $48.59B · Forward PE 17.03x · PEG 0.71 · Revenue +43% YoY</div>
+          </div>
+        </div>
+
+        <div class="pipeline-layer" role="listitem" data-reveal>
+          <div><div class="pipeline-layer__number">05–06</div></div>
+          <div>
+            <div class="pipeline-layer__name">Investment Debate (Bull + Bear)</div>
+            <div class="pipeline-layer__desc">Six arguments each, every claim tied to a specific metric from Layers 1–4. No vague statements — each point either cites a number or gets cut.</div>
+            <div class="pipeline-layer__snippet">Bull: "PEG 0.71 — paying 71 cents per dollar of growth" · Bear: "Forward PE assumes 95% EPS jump"</div>
+          </div>
+        </div>
+
+        <div class="pipeline-layer" role="listitem" data-reveal>
+          <div><div class="pipeline-layer__number">07–08</div></div>
+          <div>
+            <div class="pipeline-layer__name">Judge Decision + Investment Plan</div>
+            <div class="pipeline-layer__desc">An impartial judge weighs both sides and writes a ruling with 8 specific strategic actions — entry price, stop-loss, target allocation, trim conditions.</div>
+            <div class="pipeline-layer__snippet">NVDA: Buy · Entry $200–205 · Stop $187 · 15% portfolio max · Trim if Forward PE exceeds 20x</div>
+          </div>
+        </div>
+
+        <div class="pipeline-layer" role="listitem" data-reveal>
+          <div><div class="pipeline-layer__number">09</div></div>
+          <div>
+            <div class="pipeline-layer__name">Risk Debate (Aggressive / Conservative / Neutral)</div>
+            <div class="pipeline-layer__desc">A second independent debate focused entirely on position sizing and risk management. Three analysts argue allocation percentage, staged entries, and stop placement.</div>
+            <div class="pipeline-layer__snippet">Aggressive: "40% now" · Conservative: "2–3% max for high-beta" · Neutral: "20% initial, 5% add"</div>
+          </div>
+        </div>
+
+        <div class="pipeline-layer" role="listitem" data-reveal>
+          <div><div class="pipeline-layer__number">10–11</div></div>
+          <div>
+            <div class="pipeline-layer__name">Risk Judge + Final Decision</div>
+            <div class="pipeline-layer__desc">Risk judge consolidates all three risk arguments into a calibrated allocation recommendation. Final Decision combines both judges into one auditable executive summary.</div>
+            <div class="pipeline-layer__snippet">NVDA: Buy · Target $265.00 · Horizon 2–3 quarters · Entry $200–205 · Stop $187</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     BLOCO 06 — SAMPLE LIVE
+════════════════════════════════════════════════ -->
+<section class="band band--dark" id="sample-live" aria-labelledby="sample-title">
+  <div class="container">
+    <div class="section-header section-header--dark" style="max-width:700px;" data-reveal>
+      <div class="section-eyebrow">
+        <div class="section-eyebrow__line"></div>
+        <span class="section-eyebrow__text">Live Sample</span>
+      </div>
+      <h2 class="display-md text-on-dark" id="sample-title" style="font-family:var(--font-display); font-weight:400; margin-bottom:16px;">
+        Real NVDA output.<br>Nothing cleaned up.
+      </h2>
+      <p style="color:var(--on-dark-soft); font-size:17px; line-height:1.7;">
+        Generated May 22, 2026. This is what lands in your inbox — verbatim.
+      </p>
+    </div>
+
+    <div style="margin-bottom:48px;" data-reveal>
+      <div style="margin-bottom:16px;">
+        <span class="badge badge--dark">Layers 05–06 · Investment Debate</span>
+      </div>
+      <div class="debate-grid">
+        <div class="debate-card">
+          <div class="debate-card__role debate-card__role--bull">Bull Analyst</div>
+          <p class="debate-card__text">"Forward PE of 17.03 vs TTM PE of 33.03 suggests the market expects <em>substantial earnings growth</em>. PEG of 0.71 — below 1.0 — means the stock trades at a discount to its growth rate. Revenue accelerated from 19% to 43% QoQ. The market is taking a breather, not sending a signal."</p>
+        </div>
+        <div class="debate-card">
+          <div class="debate-card__role debate-card__role--bear">Bear Analyst</div>
+          <p class="debate-card__text">"That Forward PE assumes EPS jumps from <em>$6.52 to $12.65</em> — a 95% growth expectation baked in. If revenue slows from 43% to 20%, that multiple balloons to ~30x overnight. The muted earnings reaction wasn't profit-taking. It was a warning."</p>
+        </div>
+      </div>
+    </div>
+
+    <div data-reveal>
+      <div style="margin-bottom:16px;">
+        <span class="badge badge--dark">Layer 09 · Risk Debate</span>
+      </div>
+      <div class="debate-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="debate-card">
+          <div class="debate-card__role debate-card__role--aggressive">Aggressive</div>
+          <p class="debate-card__text">"<em>40% of target allocation now.</em> Add 25% on pullback to the 200-day. Entry $202.50, stop $187. PEG 0.71 is asymmetric. Be positioned before the Q3 catalyst, not watching it from the sidelines."</p>
+        </div>
+        <div class="debate-card">
+          <div class="debate-card__role debate-card__role--conservative">Conservative</div>
+          <p class="debate-card__text">"The fundamentals report itself recommends <em>2–3% of portfolio</em> for high-beta names. Not 40%. Beta 2.24 means every 1% market drop hits this position at 2.2x. Capital preservation isn't timidity — it's the job."</p>
+        </div>
+        <div class="debate-card">
+          <div class="debate-card__role debate-card__role--neutral">Neutral</div>
+          <p class="debate-card__text">"<em>20% initial at $202.50.</em> Add 5% on a pullback to $195. Keep the stop at $187 but trail it once in profit. Fundamentals are too strong to ignore. Risk profile is too high for the full position."</p>
+        </div>
+      </div>
+
+      <div class="product-card" style="margin-top:16px;">
+        <div class="product-card__label product-card__label--amber">Layer 11 · Final Decision</div>
+        <div class="product-card__meta">
+          <div class="product-card__kv"><span class="product-card__kv-label">Rating</span><span class="product-card__kv-value product-card__kv-value--up">Buy</span></div>
+          <div class="product-card__kv"><span class="product-card__kv-label">Price Target</span><span class="product-card__kv-value">$265.00</span></div>
+          <div class="product-card__kv"><span class="product-card__kv-label">Time Horizon</span><span class="product-card__kv-value">2–3 quarters</span></div>
+          <div class="product-card__kv"><span class="product-card__kv-label">Max Allocation</span><span class="product-card__kv-value">15% of portfolio</span></div>
+          <div class="product-card__kv"><span class="product-card__kv-label">Stop-loss</span><span class="product-card__kv-value">$187.00</span></div>
+          <div class="product-card__kv"><span class="product-card__kv-label">Entry Range</span><span class="product-card__kv-value">$200–205</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BLOCO 07 — 6 MODULES
+════════════════════════════════════════════════ -->
+<section class="band band--canvas" id="report-modules" aria-labelledby="modules-title">
+  <div class="container">
+    <div class="section-header section-header--centered" data-reveal>
+      <div class="section-eyebrow" style="justify-content:center;">
+        <div class="section-eyebrow__line"></div>
+        <span class="section-eyebrow__text">What's Inside</span>
+        <div class="section-eyebrow__line"></div>
+      </div>
+      <h2 class="display-md" id="modules-title" style="font-family:var(--font-display); font-weight:400; margin-bottom:16px;">Six modules. One coherent report.</h2>
+      <p class="section-header__sub">Each layer feeds the next. Technicals ground the debate. Sentiment checks the narrative. Fundamentals anchor the final call. About 6,000 words of original analysis per report.</p>
+    </div>
+
+    <div class="feature-grid feature-grid--3" data-stagger>
+      <div class="feature-card" data-reveal>
+        <div class="feature-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h3 class="feature-card__title">Market Report</h3>
+        <p class="feature-card__body">Seven technical indicators in one view — trend, momentum, volatility regime. Sets the stage before any fundamental analysis.</p>
+        <p class="feature-card__metric">200d SMA · 50d SMA · MACD · RSI · Bollinger</p>
+      </div>
+      <div class="feature-card" data-reveal>
+        <div class="feature-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3 class="feature-card__title">Sentiment Report</h3>
+        <p class="feature-card__body">News + StockTwits + Reddit with bull/bear ratios. Flags when institutions and retail are reading the same stock differently — which is often the most interesting signal.</p>
+        <p class="feature-card__metric">NVDA: 47% bullish · Institutional-retail gap flagged</p>
+      </div>
+      <div class="feature-card" data-reveal>
+        <div class="feature-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3 class="feature-card__title">News &amp; Macro</h3>
+        <p class="feature-card__body">Seven-day news cycle distilled into what actually matters: geopolitical risk flags, commodity signals, and the one or two company-specific catalysts worth tracking.</p>
+        <p class="feature-card__metric">NVDA: Iran risk · Oil rates · Q3 Jensen Huang signal</p>
+      </div>
+      <div class="feature-card" data-reveal>
+        <div class="feature-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3 class="feature-card__title">Fundamentals</h3>
+        <p class="feature-card__body">Eleven sections: valuation, profitability, growth, balance sheet, cash flow — with industry benchmarking on every metric so you know what "good" actually looks like here.</p>
+        <p class="feature-card__metric">Profit margin 62.97% · ROE 114.29% · FCF $48.59B</p>
+      </div>
+      <div class="feature-card" data-reveal>
+        <div class="feature-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <h3 class="feature-card__title">Investment Debate</h3>
+        <p class="feature-card__body">Bull vs Bear — six arguments each, every claim anchored to a metric. Judge weighs in with eight specific action items. No waffling, no "it depends."</p>
+        <p class="feature-card__metric">PEG 0.71 · Forward PE 17.03x · 95% EPS assumption scrutinized</p>
+      </div>
+      <div class="feature-card" data-reveal>
+        <div class="feature-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3 class="feature-card__title">Risk Debate</h3>
+        <p class="feature-card__body">Aggressive vs Conservative vs Neutral — three analysts argue sizing and risk management separately from the investment thesis. Because a good idea at the wrong size is still a bad trade.</p>
+        <p class="feature-card__metric">Final: 15% max · Entry $202.50 · Stop $187.00</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BLOCO 08 — CROSS-ASSET PROOF
+════════════════════════════════════════════════ -->
+<section class="band band--soft" id="cross-asset" aria-labelledby="cross-asset-title">
+  <div class="container">
+    <div class="section-header section-header--centered" data-reveal>
+      <div class="section-eyebrow" style="justify-content:center;">
+        <div class="section-eyebrow__line"></div>
+        <span class="section-eyebrow__text">Cross-Asset</span>
+        <div class="section-eyebrow__line"></div>
+      </div>
+      <h2 class="display-md" id="cross-asset-title" style="font-family:var(--font-display); font-weight:400; margin-bottom:16px;">Same pipeline. Every ticker.</h2>
+      <p class="section-header__sub">NVDA, BTC, ETH — all three generated the same day. Download them free and see how the methodology holds across equities and crypto.</p>
+    </div>
+
+    <div class="asset-proof-grid" data-stagger>
+      <div class="asset-proof-card" data-reveal>
+        <div class="asset-proof-card__ticker">NVDA</div>
+        <div class="asset-proof-card__name">NVIDIA Corporation</div>
+        <span class="asset-proof-card__verdict verdict--buy">Buy</span>
+        <div class="asset-proof-card__stats">
+          <div class="stat-kv"><span class="stat-kv__label">Price Target</span><span class="stat-kv__value">$265.00</span></div>
+          <div class="stat-kv"><span class="stat-kv__label">Horizon</span><span class="stat-kv__value">2–3 quarters</span></div>
+          <div class="stat-kv"><span class="stat-kv__label">PEG</span><span class="stat-kv__value" style="color:var(--semantic-up)">0.71</span></div>
+          <div class="stat-kv"><span class="stat-kv__label">Revenue YoY</span><span class="stat-kv__value" style="color:var(--semantic-up)">+43%</span></div>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:16px;">12-page report · Investment + Risk debates</p>
+      </div>
+      <div class="asset-proof-card" data-reveal>
+        <div class="asset-proof-card__ticker">BTC</div>
+        <div class="asset-proof-card__name">Bitcoin</div>
+        <span class="asset-proof-card__verdict verdict--buy">Buy</span>
+        <div class="asset-proof-card__stats">
+          <div class="stat-kv"><span class="stat-kv__label">Asset class</span><span class="stat-kv__value">Crypto</span></div>
+          <div class="stat-kv"><span class="stat-kv__label">Same layers</span><span class="stat-kv__value">11</span></div>
+          <div class="stat-kv"><span class="stat-kv__label">Same debates</span><span class="stat-kv__value">2</span></div>
+          <div class="stat-kv"><span class="stat-kv__label">Generated</span><span class="stat-kv__value">May 22, 2026</span></div>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:16px;">9-page report · On-chain metrics + macro overlay</p>
+      </div>
+      <div class="asset-proof-card" data-reveal>
+        <div class="asset-proof-card__ticker">ETH</div>
+        <div class="asset-proof-card__name">Ethereum</div>
+        <span class="asset-proof-card__verdict verdict--hold">Hold</span>
+        <div class="asset-proof-card__stats">
+          <div class="stat-kv"><span class="stat-kv__label">Asset class</span><span class="stat-kv__value">Crypto</span></div>
+          <div class="stat-kv"><span class="stat-kv__label">Same layers</span><span class="stat-kv__value">11</span></div>
+          <div class="stat-kv"><span class="stat-kv__label">Same debates</span><span class="stat-kv__value">2</span></div>
+          <div class="stat-kv"><span class="stat-kv__label">Generated</span><span class="stat-kv__value">May 22, 2026</span></div>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:16px;">9-page report · DeFi ecosystem analysis</p>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:48px;" data-reveal>
+      <a href="#lead-form" class="btn btn--primary btn--pill-cta" data-track="cross_asset_cta">Download all 3 free →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     BLOCO 09 — FOR RIAs
+════════════════════════════════════════════════ -->
+<section class="band band--canvas" id="for-rias" aria-labelledby="rias-title">
+  <div class="container">
+    <div class="section-header section-header--centered" data-reveal>
+      <div class="section-eyebrow" style="justify-content:center;">
+        <div class="section-eyebrow__line"></div>
+        <span class="section-eyebrow__text">Built for RIAs</span>
+        <div class="section-eyebrow__line"></div>
+      </div>
+      <h2 class="display-md" id="rias-title" style="font-family:var(--font-display); font-weight:400; margin-bottom:16px;">Made for advisors who have to defend every call.</h2>
+      <p class="section-header__sub">Not for retail traders chasing momentum. For registered advisors with fiduciary obligations — and clients who read the fine print.</p>
+    </div>
+    <div class="feature-grid feature-grid--2" data-stagger>
+      <div class="feature-card" data-reveal>
+        <div class="feature-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <h3 class="feature-card__title">A paper trail that holds up</h3>
+        <p class="feature-card__body">Every report is timestamped, structured, and traceable to public data sources. When your compliance team or a client asks how you made the call — you have a 6,000-word answer ready.</p>
+      </div>
+      <div class="feature-card" data-reveal>
+        <div class="feature-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <h3 class="feature-card__title">Something real to bring to the meeting</h3>
+        <p class="feature-card__body">Hand a client the Consilium PDF before a quarterly review. They see the Bull and Bear arguments, the risk debate, the documented decision. It signals rigor — not just a screenshot of a chart.</p>
+      </div>
+      <div class="feature-card" data-reveal>
+        <div class="feature-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <h3 class="feature-card__title">White-label export <span style="font-size:12px;font-weight:400;color:var(--muted);margin-left:4px;">Coming Q3</span></h3>
+        <p class="feature-card__body">Export reports with your firm's name, logo, and custom disclaimers. Institutional-quality research delivered under your brand — not as a third-party tool attachment.</p>
+      </div>
+      <div class="feature-card" data-reveal>
+        <div class="feature-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+        <h3 class="feature-card__title">Compliance-ready documentation</h3>
+        <p class="feature-card__body">Reports include risk disclosures, position sizing rationale, and a documented investment thesis — the same artifacts your compliance department expects to see for material recommendations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BLOCO 10 — FAQ
+════════════════════════════════════════════════ -->
+<section class="band band--soft" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-header section-header--centered" data-reveal>
+      <div class="section-eyebrow" style="justify-content:center;">
+        <div class="section-eyebrow__line"></div>
+        <span class="section-eyebrow__text">FAQ</span>
+        <div class="section-eyebrow__line"></div>
+      </div>
+      <h2 class="display-md" id="faq-title" style="font-family:var(--font-display); font-weight:400;">The questions we get every demo.</h2>
+    </div>
+    <div class="faq-list" role="list">
+
+      <div class="faq-item" role="listitem" data-reveal>
+        <button class="faq-question" aria-expanded="false">Is this investment advice?
+          <span class="faq-question__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer__inner">No. Consilium produces structured research documents. It doesn't know your clients' risk tolerance, time horizon, or financial situation. How you use the output in client recommendations is your call — subject to your registration and compliance policies. We recommend reviewing with your compliance officer before incorporating reports into client deliverables.</div></div>
+      </div>
+
+      <div class="faq-item" role="listitem" data-reveal>
+        <button class="faq-question" aria-expanded="false">How is this different from asking ChatGPT?
+          <span class="faq-question__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer__inner">ChatGPT works from training data with no systematic process and no live market data. Consilium runs a deterministic 11-layer pipeline that pulls live technical indicators, real-time news, and current financials before any analysis starts. The adversarial debate structure is specifically designed to surface contradictions — not just produce a coherent-sounding answer. The methodology is traceable and reproducible. A ChatGPT output is neither.</div></div>
+      </div>
+
+      <div class="faq-item" role="listitem" data-reveal>
+        <button class="faq-question" aria-expanded="false">What about SEC compliance for RIAs?
+          <span class="faq-question__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer__inner">Talk to your compliance officer first — that's not a cop-out, it's the right move. The reports are structured research documents, not personalized advice, but how they're used in client-facing contexts is specific to your registration and firm policies. We're building compliance guidance documentation as part of the Q3 roadmap.</div></div>
+      </div>
+
+      <div class="faq-item" role="listitem" data-reveal>
+        <button class="faq-question" aria-expanded="false">How accurate is the analysis?
+          <span class="faq-question__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer__inner">Financial data (indicators, fundamentals) comes from live market data providers — as accurate as those sources. The analytical reasoning — the debates, judge decisions, allocation rationale — is produced by an LLM and should be treated as a rigorous starting point, not ground truth. The adversarial structure is there precisely to surface the bear case that single-perspective analysis tends to miss.</div></div>
+      </div>
+
+      <div class="faq-item" role="listitem" data-reveal>
+        <button class="faq-question" aria-expanded="false">How is this different from Seeking Alpha or Morningstar?
+          <span class="faq-question__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer__inner">Seeking Alpha aggregates contributor opinions — quality varies, no systematic process, no adversarial structure. Morningstar covers a limited universe on a slow cadence. Consilium runs the same pipeline on any ticker in ~60 seconds, produces two debates, and delivers a documented final decision. It's methodologically closer to an internal research committee than a media platform.</div></div>
+      </div>
+
+      <div class="faq-item" role="listitem" data-reveal>
+        <button class="faq-question" aria-expanded="false">What does it cost?
+          <span class="faq-question__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer__inner">Pricing is being finalized with early-access advisors. We're targeting a monthly subscription well below a Bloomberg Terminal seat. Book a demo and you'll be among the first to see the pricing model — and have real input on which tier fits how you work.</div></div>
+      </div>
+
+      <div class="faq-item" role="listitem" data-reveal>
+        <button class="faq-question" aria-expanded="false">Is the data fresh?
+          <span class="faq-question__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer__inner">Yes. Technical indicators are pulled live at generation time. News sentiment uses the past seven days. Fundamental data reflects the most recently reported quarter (24–48h lag post-earnings). Each report is timestamped at the moment of generation — the NVDA sample on this page was generated May 22, 2026.</div></div>
+      </div>
+
+      <div class="faq-item" role="listitem" data-reveal>
+        <button class="faq-question" aria-expanded="false">Can I white-label the reports?
+          <span class="faq-question__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer__inner">White-label PDF export is on the Q3 2026 roadmap. You'll be able to add your firm's logo, name, and custom disclaimers before sending to clients. Early-access participants get this before public launch.</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BLOCO 11 — FINAL CTA + FORM
+════════════════════════════════════════════════ -->
+<section class="form-band" id="lead-form" aria-labelledby="form-title">
+  <div class="container">
+    <div class="form-container" data-reveal>
+      <div style="text-align:center; margin-bottom:48px;">
+        <span class="badge badge--amber" style="margin-bottom:16px; display:inline-flex;">3 Free Sample Reports</span>
+        <h2 class="display-md text-on-dark" id="form-title" style="font-family:var(--font-display); font-weight:400; margin-bottom:16px;">See the full committee in action.</h2>
+        <p class="text-on-dark-soft" style="font-size:18px; line-height:1.6;">NVDA, BTC, and ETH reports in your inbox in under 60 seconds. No pitch, no upsell.</p>
+      </div>
+
+      <form id="lead-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="field-name">Full name</label>
+          <input class="form-input" type="text" id="field-name" name="name" placeholder="Jane Smith" autocomplete="name" required>
+          <span class="form-error" id="name-error" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="field-firm">Firm name</label>
+          <input class="form-input" type="text" id="field-firm" name="firm" placeholder="Smith Capital Advisors" autocomplete="organization" required>
+          <span class="form-error" id="firm-error" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="field-email">Work email</label>
+          <input class="form-input" type="email" id="field-email" name="email" placeholder="jane@smithcapital.com" autocomplete="email" required>
+          <span class="form-error" id="email-error" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="field-role">Your role</label>
+          <div class="form-select-wrap">
+            <select class="form-select" id="field-role" name="role" required>
+              <option value="">Select your role</option>
+              <option value="solo_ria">Solo RIA</option>
+              <option value="boutique_ria_partner">Boutique RIA Partner</option>
+              <option value="wealth_manager">Wealth Manager</option>
+              <option value="family_office">Family Office</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <span class="form-error" id="role-error" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="field-aum">AUM range</label>
+          <div class="form-select-wrap">
+            <select class="form-select" id="field-aum" name="aum" required>
+              <option value="">Select AUM range</option>
+              <option value="under_50m">Under $50M</option>
+              <option value="50m_250m">$50M – $250M</option>
+              <option value="250m_1b">$250M – $1B</option>
+              <option value="over_1b">$1B+</option>
+            </select>
+          </div>
+          <span class="form-error" id="aum-error" role="alert"></span>
+        </div>
+        <span class="form-error" id="form-message" role="alert"></span>
+        <div class="form-submit-area">
+          <button type="submit" class="btn btn--pill-cta btn--full" data-submit>
+            <span data-btn-text>Send me the 3 reports →</span>
+          </button>
+        </div>
+        <p class="form-note">Reports arrive in 60 seconds. We'll follow up in 24h with a demo offer — no obligation.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <img src="/assets/images/logo_no_bg_text_black.png" alt="Consilium AI" style="height:28px; width:auto; margin-bottom:16px; opacity:0.85;">
+        <p class="footer__brand-desc">The systematic investment committee for independent RIAs and boutique advisors.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Product</div>
+        <ul class="footer__links">
+          <li><a href="#how-it-works" class="footer__link">How it works</a></li>
+          <li><a href="#eleven-layers" class="footer__link">The eleven layers</a></li>
+          <li><a href="#report-modules" class="footer__link">Report modules</a></li>
+          <li><a href="#lead-form" class="footer__link">Get sample reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Use Cases</div>
+        <ul class="footer__links">
+          <li><a href="#for-rias" class="footer__link">Solo RIAs</a></li>
+          <li><a href="#for-rias" class="footer__link">Boutique advisors</a></li>
+          <li><a href="#for-rias" class="footer__link">Due diligence</a></li>
+          <li><a href="#for-rias" class="footer__link">Client deliverables</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Resources</div>
+        <ul class="footer__links">
+          <li><a href="#faq" class="footer__link">FAQ</a></li>
+          <li><a href="#sample-live" class="footer__link">Sample NVDA report</a></li>
+          <li><a href="#cross-asset" class="footer__link">BTC &amp; ETH reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Legal</div>
+        <ul class="footer__links">
+          <li><span class="footer__link">Privacy Policy</span></li>
+          <li><span class="footer__link">Terms of Service</span></li>
+          <li><span class="footer__link">Not Investment Advice</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="legal-band" role="contentinfo" aria-label="Legal disclaimer">
+  <div class="container">
+    <div class="legal-band__inner">
+      <p class="legal-band__text">Consilium is a research tool. It does not provide personalized investment advice. Reports are not solicitations to buy or sell securities. Users are responsible for their own investment decisions. Past performance does not guarantee future results. If you are an SEC-registered advisor, ensure use complies with your firm's compliance policies before incorporating outputs into client deliverables.</p>
+      <span class="legal-band__copy">© 2026 Consilium AI</span>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/faq.js" defer></script>
+<script src="/assets/js/form.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@10.16.2/dist/motion.js"></script>
+<script src="/assets/js/animations.js" defer></script>
+<script>
+// Fallback: force-reveal everything after 1.5s in case IO never fires or Motion One fails to load
+setTimeout(function() {
+  document.querySelectorAll('[data-reveal]').forEach(function(el) {
+    el.classList.add('is-visible');
+  });
+}, 1500);
+</script>
+
+</body>
+</html>
+
+
+

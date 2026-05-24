@@ -1,0 +1,286 @@
+/* Consilium V2 — Animations & Motion */
+
+/* ── Page load entrance ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes wordReveal {
+  from { opacity: 0; transform: translateY(100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lineGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes pulse-amber {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.3); }
+  50%       { box-shadow: 0 0 0 8px rgba(180, 83, 9, 0); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position: 200% center; }
+}
+
+@keyframes float-a {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-8px) rotate(0.5deg); }
+  66%       { transform: translateY(-4px) rotate(-0.3deg); }
+}
+
+@keyframes float-b {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-5px) rotate(-0.4deg); }
+  66%       { transform: translateY(-10px) rotate(0.6deg); }
+}
+
+@keyframes float-c {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes navSlideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes borderDraw {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Scroll reveal: only active when JS loaded ── */
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-ready [data-reveal="left"] {
+  transform: translateX(-32px);
+}
+
+.js-ready [data-reveal="right"] {
+  transform: translateX(32px);
+}
+
+.js-ready [data-reveal="scale"] {
+  transform: scale(0.92);
+}
+
+.js-ready [data-reveal="fade"] {
+  transform: none;
+  opacity: 0;
+}
+
+.js-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Nav always visible */
+
+/* ── Nav hide on scroll ── */
+.top-nav--hidden {
+  transform: translateY(-100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.top-nav {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              background 0.3s ease,
+              backdrop-filter 0.3s ease,
+              border-color 0.3s ease;
+}
+
+/* word-reveal handled by data-reveal system */
+
+/* ── Hero cards float animation ── */
+.hero__card-float:nth-child(1) { animation: float-a 7s ease-in-out infinite; }
+.hero__card-float:nth-child(2) { animation: float-b 9s ease-in-out infinite 1.5s; }
+.hero__card-float:nth-child(3) { animation: float-c 8s ease-in-out infinite 0.8s; }
+
+/* Hero entrance — handled by data-reveal system */
+
+/* trust badges visible by default */
+
+/* ── Feature card hover ── */
+.feature-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.10);
+  border-color: rgba(180, 83, 9, 0.25);
+}
+
+/* ── Product card hover ── */
+.product-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(180, 83, 9, 0.3);
+}
+
+/* ── Pipeline layer hover ── */
+.pipeline-layer {
+  transition: background 0.2s ease, padding-left 0.25s ease;
+}
+
+.pipeline-layer--active,
+.pipeline-layer:hover {
+  background: rgba(180, 83, 9, 0.05);
+  padding-left: 12px;
+  border-radius: 12px;
+}
+
+/* ── CTA button hover ── */
+.btn--pill-cta {
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.btn--pill-cta:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(180, 83, 9, 0.35);
+  animation: none;
+}
+
+/* ── Shimmer on numbers ── */
+.number-display--shimmer {
+  background: linear-gradient(90deg,
+    var(--on-dark) 0%,
+    #f59e0b 40%,
+    var(--on-dark) 60%,
+    var(--on-dark) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── Cursor glow ── */
+.cursor-glow {
+  pointer-events: none;
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(180, 83, 9, 0.08) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.4s ease;
+  opacity: 0;
+  z-index: 0;
+}
+
+/* ── Horizontal amber line accent ── */
+.amber-line {
+  height: 1px;
+  background: var(--primary);
+  transform-origin: left;
+  animation: lineGrow 1s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+}
+
+/* ── Debate card entrance ── */
+.debate-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.debate-card:hover {
+  transform: translateY(-3px);
+}
+
+.debate-card:has(.debate-card__role--bull):hover {
+  border-color: rgba(5, 177, 105, 0.3);
+  box-shadow: 0 8px 32px rgba(5, 177, 105, 0.08);
+}
+
+.debate-card:has(.debate-card__role--bear):hover {
+  border-color: rgba(207, 32, 47, 0.3);
+  box-shadow: 0 8px 32px rgba(207, 32, 47, 0.08);
+}
+
+/* ── FAQ question hover ── */
+.faq-question {
+  transition: color 0.2s ease;
+}
+
+.faq-question:hover {
+  color: var(--primary);
+}
+
+/* ── Asset proof card hover ── */
+.asset-proof-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.asset-proof-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.10);
+  border-color: rgba(180, 83, 9, 0.2);
+}
+
+/* ── Form input focus glow ── */
+.form-input:focus,
+.form-select:focus {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

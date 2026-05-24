@@ -1,0 +1,77 @@
+/* Consilium Design Tokens — Coinbase system with amber-700 primary override */
+:root {
+  /* Primary — amber-700 replaces Coinbase Blue #0052ff */
+  --primary: #b45309;
+  --primary-active: #92400e;
+  --primary-disabled: #fcd34d;
+
+  /* Surfaces */
+  --ink: #0a0b0d;
+  --body: #5b616e;
+  --body-strong: #0a0b0d;
+  --muted: #7c828a;
+  --muted-soft: #a8acb3;
+  --hairline: #dee1e6;
+  --hairline-soft: #eef0f3;
+  --canvas: #ffffff;
+  --surface-soft: #f7f7f7;
+  --surface-card: #ffffff;
+  --surface-strong: #eef0f3;
+  --surface-dark: #0a0b0d;
+  --surface-dark-elevated: #16181c;
+  --on-primary: #ffffff;
+  --on-dark: #ffffff;
+  --on-dark-soft: #a8acb3;
+
+  /* Semantic */
+  --semantic-up: #05b169;
+  --semantic-down: #cf202f;
+  --accent-yellow: #f4b000;
+
+  /* Typography — Playfair Display for headlines, DM Sans for body */
+  --font-display: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  --font-body: 'DM Sans', -apple-system, system-ui, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Geist Mono', 'Courier New', monospace;
+
+  /* Font sizes */
+  --text-display-mega: 80px;
+  --text-display-xl: 64px;
+  --text-display-lg: 52px;
+  --text-display-md: 44px;
+  --text-display-sm: 36px;
+  --text-title-lg: 32px;
+  --text-title-md: 18px;
+  --text-title-sm: 16px;
+  --text-body-md: 16px;
+  --text-body-sm: 14px;
+  --text-caption: 13px;
+  --text-caption-strong: 12px;
+  --text-number: 18px;
+  --text-button: 16px;
+  --text-nav: 14px;
+
+  /* Border radius */
+  --rounded-none: 0px;
+  --rounded-xs: 4px;
+  --rounded-sm: 8px;
+  --rounded-md: 12px;
+  --rounded-lg: 16px;
+  --rounded-xl: 24px;
+  --rounded-pill: 100px;
+  --rounded-full: 9999px;
+
+  /* Spacing */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-base: 16px;
+  --space-md: 20px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-section: 96px;
+
+  /* Layout */
+  --max-width: 1200px;
+  --nav-height: 64px;
+}
